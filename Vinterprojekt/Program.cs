@@ -19,3 +19,10 @@ while (gissning != HemligtTal)
 
 Console.WriteLine($"Rätt! Du klarade det på {försök} försök");
 Console.ReadLine();
+
+if(försök <= 5)
+Console.WriteLine("Betyg: Fantastiskt!");
+else if(försök <= 8)
+Console.WriteLine("Betyg: Bra jobbat!");
+else
+Console.WriteLine("Betyg: Du klarade det iallafall!");
