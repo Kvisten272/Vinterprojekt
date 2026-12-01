@@ -1,4 +1,6 @@
-﻿Random slump = new Random();
+﻿using System.Runtime.Intrinsics.Arm;
+
+Random slump = new Random();
 int HemligtTal = slump.Next(1, 101);
 int försök = 0;
 int gissning = 0;
@@ -8,7 +10,10 @@ Console.WriteLine("Gissa talet mellan 1 och 100!");
 while (gissning != HemligtTal)
 {
     Console.Write("Din gissning: ");
-    gissning = int.Parse(Console.ReadLine());
+    if(!int.TryParse(Console.ReadLine(), out gissning))
+    {
+        Console.WriteLine("Skriv ett nummer, inte bokstäver!");
+    }
     försök++;
 
     if (gissning < HemligtTal)
@@ -27,10 +32,10 @@ Console.WriteLine("Betyg: Bra jobbat!");
 else
 Console.WriteLine("Betyg: Du klarade det iallafall!");
 
-Console.Write("Vill du köra en svårare bonusrunda?");
+Console.Write("Vill du köra en svårare bonusrunda?(skriv ja)");
 string svar = Console.ReadLine();
 
-if(svar == "j")
+if(svar == "ja")
 {
     int bonusTal = slump.Next(1, 1001);
     int bonusFörsök = 0;
@@ -43,7 +48,10 @@ if(svar == "j")
     while (bonusFörsök < maxFörsök && bonusGissning != bonusTal)
     {
         Console.Write($"Gissning {bonusFörsök + 1} av {maxFörsök}: ");
-        bonusGissning = int.Parse(Console.ReadLine());
+        if(!int.TryParse(Console.ReadLine(), out gissning))
+    {
+        Console.WriteLine("Skriv ett nummer, inte bokstäver!");
+    }
         bonusFörsök++;
 
         if(bonusGissning < bonusTal)
