@@ -1,0 +1,14 @@
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\bin\Debug\net10.0\Vinterprojekt.exe
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\bin\Debug\net10.0\Vinterprojekt.deps.json
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\bin\Debug\net10.0\Vinterprojekt.runtimeconfig.json
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\bin\Debug\net10.0\Vinterprojekt.dll
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\bin\Debug\net10.0\Vinterprojekt.pdb
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.AssemblyInfoInputs.cache
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.AssemblyInfo.cs
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.csproj.CoreCompileInputs.cache
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.dll
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\refint\Vinterprojekt.dll
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.pdb
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.genruntimeconfig.cache
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\ref\Vinterprojekt.dll
