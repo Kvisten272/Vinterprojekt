@@ -26,3 +26,37 @@ else if(försök <= 8)
 Console.WriteLine("Betyg: Bra jobbat!");
 else
 Console.WriteLine("Betyg: Du klarade det iallafall!");
+
+Console.Write("Vill du köra en svårare bonusrunda?");
+string svar = Console.ReadLine();
+
+if(svar == "j")
+{
+    int bonusTal = slump.Next(1, 1001);
+    int bonusFörsök = 0;
+    int bonusGissning = 0;
+    int maxFörsök = 10;
+
+    Console.WriteLine("Bonusrunda! Gissa talet mellan 1 och 1000.");
+    Console.WriteLine($"Du har bara {maxFörsök} försök.");
+
+    while (bonusFörsök < maxFörsök && bonusGissning != bonusTal)
+    {
+        Console.Write($"Gissning {bonusFörsök + 1} av {maxFörsök}: ");
+        bonusGissning = int.Parse(Console.ReadLine());
+        bonusFörsök++;
+
+        if(bonusGissning < bonusTal)
+        Console.WriteLine("För lågt!");
+        else if(bonusGissning > bonusTal)
+        Console.WriteLine("För högt!");
+    }
+
+    if(bonusGissning == bonusTal)
+    Console.WriteLine($"Grym! Du klarade bonusrundan på {bonusFörsök} försök!");
+    else
+    Console.WriteLine($"Tyvärr! Talet var {bonusTal}.");
+}
+
+Console.WriteLine("Tack för att du spelade!");
+Console.ReadLine();

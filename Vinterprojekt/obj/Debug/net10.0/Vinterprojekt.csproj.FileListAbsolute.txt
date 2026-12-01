@@ -12,3 +12,4 @@ C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net1
 C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.pdb
 C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.genruntimeconfig.cache
 C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\ref\Vinterprojekt.dll
+C:\Users\elias.sandin\Programmering 1\Vinterprojekt\Vinterprojekt\obj\Debug\net10.0\Vinterprojekt.sourcelink.json
