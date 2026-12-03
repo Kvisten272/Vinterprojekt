@@ -30,6 +30,7 @@ foreach(int g in allaGissningar)
 {
     Console.WriteLine("- " + g);
 }
+VisaStatistik(allaGissningar);
 Console.ReadLine();
 
 if(försök <= 5)
@@ -77,6 +78,7 @@ if(svar == "ja")
 
     bonusLista.Sort();
     Console.WriteLine("Dina bonusgissningar (sorterade): " + string.Join(",", bonusLista));
+    VisaStatistik(bonusLista);
 }
 
 string[] avslut = {
@@ -86,4 +88,21 @@ string[] avslut = {
     "Hoppas du hade kul!",
 };
 Console.WriteLine(avslut[slump.Next(avslut.Length)]);
+
+static void VisaStatistik(List<int> lista)
+{
+    int minst = lista[0];
+    int störst = lista[0];
+    int summa = 0;
+
+    foreach(int tal in lista)
+    {
+        if(tal < minst) minst = tal;
+        if(tal > störst) störst = tal;
+        summa += tal;
+    }
+
+    double snitt = (double)summa / lista.Count;
+    Console.WriteLine($"Lägsta: {minst}, högsta: {störst}, snitt: {snitt:F1}");
+}
 Console.ReadLine();
