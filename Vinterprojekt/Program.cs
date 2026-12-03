@@ -79,5 +79,11 @@ if(svar == "ja")
     Console.WriteLine("Dina bonusgissningar (sorterade): " + string.Join(",", bonusLista));
 }
 
-Console.WriteLine("Tack för att du spelade!");
+string[] avslut = {
+    "Tack för att du spelade!",
+    "Kom tillbaka snart!",
+    "Bra kämpat!",
+    "Hoppas du hade kul!",
+};
+Console.WriteLine(avslut[slump.Next(avslut.Length)]);
 Console.ReadLine();
