@@ -1,9 +1,9 @@
-﻿using System.Runtime.Intrinsics.Arm;
-
-Random slump = new Random();
+﻿Random slump = new Random();
 int HemligtTal = slump.Next(1, 101);
 int försök = 0;
 int gissning = 0;
+
+List<int> allaGissningar = new List<int>();
 
 Console.WriteLine("Gissa talet mellan 1 och 100!");
 
@@ -12,9 +12,10 @@ while (gissning != HemligtTal)
     Console.Write("Din gissning: ");
     if(!int.TryParse(Console.ReadLine(), out gissning))
     {
-        Console.WriteLine("Skriv ett nummer, inte bokstäver!");
+        Console.WriteLine("Skriv ett nummer!");
     }
     försök++;
+    allaGissningar.Add(gissning);
 
     if (gissning < HemligtTal)
     Console.WriteLine("För lågt!");
@@ -23,6 +24,12 @@ while (gissning != HemligtTal)
 }
 
 Console.WriteLine($"Rätt! Du klarade det på {försök} försök");
+
+Console.WriteLine("Dina gissningar var:");
+foreach(int g in allaGissningar)
+{
+    Console.WriteLine("- " + g);
+}
 Console.ReadLine();
 
 if(försök <= 5)
@@ -42,17 +49,20 @@ if(svar == "ja")
     int bonusGissning = 0;
     int maxFörsök = 10;
 
+    List<int> bonusLista = new List<int>();
+
     Console.WriteLine("Bonusrunda! Gissa talet mellan 1 och 1000.");
     Console.WriteLine($"Du har bara {maxFörsök} försök.");
 
     while (bonusFörsök < maxFörsök && bonusGissning != bonusTal)
     {
         Console.Write($"Gissning {bonusFörsök + 1} av {maxFörsök}: ");
-        if(!int.TryParse(Console.ReadLine(), out gissning))
+        if(!int.TryParse(Console.ReadLine(), out bonusGissning))
     {
-        Console.WriteLine("Skriv ett nummer, inte bokstäver!");
+        Console.WriteLine("Skriv ett nummer!");
     }
         bonusFörsök++;
+        bonusLista.Add(bonusGissning);
 
         if(bonusGissning < bonusTal)
         Console.WriteLine("För lågt!");
@@ -64,6 +74,9 @@ if(svar == "ja")
     Console.WriteLine($"Grym! Du klarade bonusrundan på {bonusFörsök} försök!");
     else
     Console.WriteLine($"Tyvärr! Talet var {bonusTal}.");
+
+    bonusLista.Sort();
+    Console.WriteLine("Dina bonusgissningar (sorterade): " + string.Join(",", bonusLista));
 }
 
 Console.WriteLine("Tack för att du spelade!");
