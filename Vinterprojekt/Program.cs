@@ -1,4 +1,14 @@
 ﻿Random slump = new Random();
+
+Console.Write("Vad heter du? ");
+string namn = Console.ReadLine();
+List<int> allaResultat = new List<int>();
+bool spelaIgen = true;
+
+
+
+while(spelaIgen)
+{
 int HemligtTal = slump.Next(1, 101);
 int försök = 0;
 int gissning = 0;
@@ -13,6 +23,7 @@ while (gissning != HemligtTal)
     if(!int.TryParse(Console.ReadLine(), out gissning))
     {
         Console.WriteLine("Skriv ett nummer!");
+        continue;
     }
     försök++;
     allaGissningar.Add(gissning);
@@ -24,6 +35,7 @@ while (gissning != HemligtTal)
 }
 
 Console.WriteLine($"Rätt! Du klarade det på {försök} försök");
+allaResultat.Add(försök);
 
 Console.WriteLine("Dina gissningar var:");
 foreach(int g in allaGissningar)
@@ -61,6 +73,7 @@ if(svar == "ja")
         if(!int.TryParse(Console.ReadLine(), out bonusGissning))
     {
         Console.WriteLine("Skriv ett nummer!");
+        continue;
     }
         bonusFörsök++;
         bonusLista.Add(bonusGissning);
@@ -81,6 +94,19 @@ if(svar == "ja")
     VisaStatistik(bonusLista);
 }
 
+allaResultat.Sort();
+Console.WriteLine($"{namn}, ditt bästa resultat hitills: {allaResultat[0]} försök");
+Console.WriteLine("Omgångar spelade: " + allaResultat.Count);
+
+Console.Write("Spela igen? (ja/nej): ");
+string igen = Console.ReadLine();
+if(igen != "ja")
+{
+    spelaIgen = false;
+}
+}
+
+
 string[] avslut = {
     "Tack för att du spelade!",
     "Kom tillbaka snart!",
@@ -88,6 +114,7 @@ string[] avslut = {
     "Hoppas du hade kul!",
 };
 Console.WriteLine(avslut[slump.Next(avslut.Length)]);
+
 
 static void VisaStatistik(List<int> lista)
 {
