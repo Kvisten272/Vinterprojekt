@@ -1,33 +1,37 @@
 ﻿Random slump = new Random();
-
+// Frågar vad spelaren heter
 Console.Write("Vad heter du? ");
 string namn = Console.ReadLine();
+// Lista som sparar antal försök från alla spelomgångar
 List<int> allaResultat = new List<int>();
+// Håller koll på om spelare vill spela igen
 bool spelaIgen = true;
 
 
-
+// Spelet körs så länge som spelaren vill
 while(spelaIgen)
 {
 int HemligtTal = slump.Next(1, 101);
 int försök = 0;
 int gissning = 0;
-
+// Sparar spelarens gissningar
 List<int> allaGissningar = new List<int>();
 
 Console.WriteLine("Gissa talet mellan 1 och 100!");
-
+// Fortsätts tills gissningen är korrekt    
 while (gissning != HemligtTal)
 {
     Console.Write("Din gissning: ");
+    // Kontrollerar att spelaren skriver in ett giltigt nummer
     if(!int.TryParse(Console.ReadLine(), out gissning))
     {
         Console.WriteLine("Skriv ett nummer!");
         continue;
     }
+    // Räknar antal försök
     försök++;
     allaGissningar.Add(gissning);
-
+    // Kollar om gissningen är för hög eller låg
     if (gissning < HemligtTal)
     Console.WriteLine("För lågt!");
     else if (gissning > HemligtTal)
@@ -42,9 +46,10 @@ foreach(int g in allaGissningar)
 {
     Console.WriteLine("- " + g);
 }
+// Anropar metoden
 VisaStatistik(allaGissningar);
 Console.ReadLine();
-
+// Ger spelaren ett betyg
 if(försök <= 5)
 Console.WriteLine("Betyg: Fantastiskt!");
 else if(försök <= 8)
@@ -88,7 +93,7 @@ if(svar == "ja")
     Console.WriteLine($"Grym! Du klarade bonusrundan på {bonusFörsök} försök!");
     else
     Console.WriteLine($"Tyvärr! Talet var {bonusTal}.");
-
+    // Sorterar gissningarna
     bonusLista.Sort();
     Console.WriteLine("Dina bonusgissningar (sorterade): " + string.Join(",", bonusLista));
     VisaStatistik(bonusLista);
@@ -106,7 +111,7 @@ if(igen != "ja")
 }
 }
 
-
+// Array med slumpade meddelanden
 string[] avslut = {
     "Tack för att du spelade!",
     "Kom tillbaka snart!",
@@ -115,7 +120,7 @@ string[] avslut = {
 };
 Console.WriteLine(avslut[slump.Next(avslut.Length)]);
 
-
+// Metod som räknar ut statistik
 static void VisaStatistik(List<int> lista)
 {
     int minst = lista[0];
